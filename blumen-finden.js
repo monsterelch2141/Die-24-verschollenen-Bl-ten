@@ -17,7 +17,7 @@ let signature='',showing=false;
 function refresh(){
  const unlocked=solved(),available=unlocked.length>=2?unlocked:[],already=found();
  const canShow=!page.hidden&&(!overlay||overlay.hidden)&&!document.querySelector('.storybook-screen:not([hidden])');
- const wanted=canShow?available.filter(d=>!already.includes(d)):[];
+ const wanted=canShow?available.filter(d=>!already.includes(d)&&(d!==24||window.ADVENT_FINAL_FLOWER_READY?.())):[];
  const next=wanted.join(',')+'|'+canShow;
  if(next===signature)return;signature=next;
  document.querySelectorAll('.blumen-fund').forEach(e=>e.remove());
@@ -44,7 +44,7 @@ function refresh(){
    const headline=document.createElement('p');headline.textContent=count===1?'✧ Glückwunsch! Du hast deine erste verschollene Blume gefunden! ✧':count===24?'✧ Alle 24 Blüten sind vereint! ✧':'✧ Glückwunsch! Du hast eine weitere verschollene Blume gefunden! ✧';
    const large=document.createElement('img');large.className='fundblume';large.src='blume-'+String(day).padStart(2,'0')+'.png';large.alt='Deine gefundene Blume';
    const detail=document.createElement('p');detail.style.fontSize='17px';detail.textContent=count+' von 24 Blumen gesammelt.';
-   const go=document.createElement('button');go.type='button';go.textContent='✿ Zur Blumenvase';go.onclick=()=>location.assign('blumen.html');if(day===24){go.textContent='✧ Weiter ✧';go.onclick=()=>{modal.remove();showing=false;document.dispatchEvent(new CustomEvent('advent-final-flower-collected'));refresh()}}
+   const go=document.createElement('button');go.type='button';go.textContent='✿ Zur Blumenvase';go.onclick=()=>location.assign('blumen.html');
    const flowerName=document.createElement('h3');flowerName.textContent=BLUMENNAMEN[day]||'Unbekannte Blume';flowerName.style.cssText='font:italic 24px Georgia,serif;margin:8px 0;color:#85552e';card.append(large,headline,flowerName,detail,go);modal.append(card);document.body.append(modal);go.focus();signature='';refresh();
   });document.body.append(button);
  });
