@@ -132,7 +132,7 @@ function sync(){
  const solved=state.unlocked===true;
  bar.querySelector('.day5-open').textContent=solved?'✧ Ergebnis erneut ansehen ✧':'✧ Größenprüfung beginnen ✧';
  bar.querySelector('.day5-route').hidden=!solved;
- if(solved)bar.querySelector('.day5-route').innerHTML='<strong>Sternenroute (Testdaten)</strong><p>137 → 208 → 314 → 95 → 421 → 63 → 178 → 256</p><small>Verbinde die Punkte und finde den Zielstern.</small>';
+ if(solved)bar.querySelector('.day5-route').innerHTML='<strong>Sternenroute</strong><p>'+window.ADVENT_FORMAT_ROUTE(window.ADVENT_STERNENROUTEN[7])+'</p><small>Verbinde die Punkte und finde den Zielstern.</small>';
  instruction.textContent=solved?'Nutze das Schlüsselwort und verbinde anschließend die Sternenroute.':'Bestehe die Größenprüfung, bevor du ein Sternenfeld auswählst.';
 }
 function open(){
