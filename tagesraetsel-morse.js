@@ -10,7 +10,7 @@ const bar=document.createElement('section');bar.className='day9-quest';bar.hidde
 bar.innerHTML='<div class="quest-mark">✧ ✦ ✧</div><h3>Das Flüstern der Sterne</h3><p>Manche Sterne haben mehr zu erzählen als andere.</p><button type="button" id="day9-open">✧ Den Sternenhimmel betreten ✧</button><div id="day9-route" hidden></div>';
 instruction.before(bar);
 const selected=()=>Number(day.value)===DAY;
-function sync(){bar.hidden=!selected();if(!selected())return;bar.querySelector('#day9-route').hidden=!solved;if(solved)bar.querySelector('#day9-route').innerHTML='<strong>Sternenroute (Testdaten)</strong><p>'+ROUTE.join(' → ')+'</p><small>Vorläufige Route zum Testen.</small>';instruction.textContent=solved?'Verbinde deine Sternenroute und wähle den richtigen Stern.':'Löse zuerst das Tagesrätsel, bevor du ein Sternenfeld auswählst.'}
+function sync(){bar.hidden=!selected();if(!selected())return;bar.querySelector('#day9-route').hidden=!solved;if(solved)bar.querySelector('#day9-route').innerHTML='<strong>Sternenroute</strong><p>'+window.ADVENT_FORMAT_ROUTE(window.ADVENT_STERNENROUTEN[2])+'</p>';instruction.textContent=solved?'Verbinde deine Sternenroute und wähle den richtigen Stern.':'Löse zuerst das Tagesrätsel, bevor du ein Sternenfeld auswählst.'}
 let overlay=null,timers=[],playing=false,starNodes=[],paper=null,drag=null,lensFrame=0;
 const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id};
 function stop(){timers.forEach(clearTimeout);timers=[];playing=false;starNodes.forEach(n=>n.classList.remove('morse-lit'))}
