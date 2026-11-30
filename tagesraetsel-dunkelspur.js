@@ -8,7 +8,7 @@ const bar=document.createElement('section');bar.className='day8-quest';bar.hidde
 bar.innerHTML='<div class="quest-mark">✧ ✦ ✧</div><h3>Das Schweigen der Nacht</h3><p>Ein Geheimnis wartet im Dunkeln.</p><button type="button" id="day16-open">✧ Die Dunkelheit betreten ✧</button><div id="day8-route" hidden></div>';
 instruction.before(bar);
 const selected=()=>Number(day.value)===DAY;
-function sync(){bar.hidden=!selected();if(!selected())return;bar.querySelector('#day8-route').hidden=!solved;if(solved)bar.querySelector('#day8-route').innerHTML='<strong>Sternenroute (Testdaten)</strong><p>'+ROUTE.join(' → ')+'</p><small>Vorläufige Route zum Testen.</small>';instruction.textContent=solved?'Verbinde deine Sternenroute und wähle den richtigen Stern.':'Löse zuerst das Tagesrätsel, bevor du ein Sternenfeld auswählst.'}
+function sync(){bar.hidden=!selected();if(!selected())return;bar.querySelector('#day8-route').hidden=!solved;if(solved)bar.querySelector('#day8-route').innerHTML='<strong>Sternenroute</strong><p>'+window.ADVENT_FORMAT_ROUTE(window.ADVENT_STERNENROUTEN[13])+'</p>';instruction.textContent=solved?'Verbinde deine Sternenroute und wähle den richtigen Stern.':'Löse zuerst das Tagesrätsel, bevor du ein Sternenfeld auswählst.'}
 let overlay=null,canvas=null,ctx=null,mask=null,maskCtx=null,words=null,wordCtx=null,points=[],raf=0,active=false,resizeObserver=null;
 const labels=[
  {text:'MOND',x:.23,y:.17,rot:-.13},
