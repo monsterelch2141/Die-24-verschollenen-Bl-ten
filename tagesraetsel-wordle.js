@@ -52,7 +52,7 @@ function sync(){
  open.textContent=ready()?'✧ Sternenroute erneut ansehen ✧':state.level>=3?'✧ Wortprüfung fortsetzen ✧':'✧ Zum Tagesrätsel ✧';
  hint.textContent=ready()?'Die Sternenroute wurde freigeschaltet. Du darfst nun das Sternenfeld wählen.':state.level>=3?'Die nächsten Wortprüfungen warten auf dich.':'Löse zuerst das Wortspiel, um den Zahlenschlüssel zu entdecken.';
  route.hidden=!ready();
- if(ready())route.innerHTML='<strong>Deine Sternenroute (Testdaten)</strong><p>'+ROUTE.join(' → ')+'</p><small>Verbinde alle Punkte. Nur die ersten drei Zahlen bestimmen später den Zielstern.</small>';
+ if(ready())route.innerHTML='<strong>Deine Sternenroute</strong><p>'+window.ADVENT_FORMAT_ROUTE(window.ADVENT_STERNENROUTEN[12])+'</p><small>Verbinde alle Punkte. Nur die ersten drei Zahlen bestimmen später den Zielstern.</small>';
  instruction.textContent=ready()?'Verbinde die Sternenroute und wähle anschließend den richtigen Stern.': 'Löse zuerst das Tagesrätsel, bevor du ein Sternenfeld auswählst.';
 }
 function save(){localStorage.setItem(key,JSON.stringify(state));sync()}
