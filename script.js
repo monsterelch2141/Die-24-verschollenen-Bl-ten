@@ -309,7 +309,7 @@
     e.stopImmediatePropagation();e.preventDefault();
     const index=Array.from(board.children).indexOf(cell);
     const code='ABCDEF'[index%6]+(Math.floor(index/6)+1);
-    if(solvedFields().has(code)){const d=solvedPhotoFor(code);if(d)showPhoto(d,!allRevealed);return;}
+    if(solvedFields().has(code)){const d=solvedPhotoFor(code);if(d)showPhoto(d,!allRevealed);if(day===24&&code===answers[24])document.dispatchEvent(new CustomEvent('advent-star-solved',{detail:{day:24}}));return;}
     if(solved[day]){feedback.className='feedback success';feedback.textContent='✧ Dieses Tagesrätsel hast du bereits gelöst. ✧';return;}
     if(code!==answers[day]){cell.classList.add('wrong');feedback.className='feedback error';feedback.textContent='Noch nicht ganz – folge den Sternen erneut. ✧';return;}
     solved[day]=code;save();render();showPhoto(day);
