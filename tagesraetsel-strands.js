@@ -33,7 +33,7 @@ function sync(){
  open.textContent=unlocked()?'✧ Sternenroute erneut ansehen ✧':state.found.length===8?'✧ Weiter zum nächsten Abschnitt ✧':'✧ Zum Tagesrätsel ✧';
  hint.textContent=unlocked()?'Die Sternenroute ist freigeschaltet. Wähle den Zielstern.':state.found.length===8?'Alle Wörter gefunden. Öffne das Rätsel für den nächsten Schritt.':'Finde die Themenwörter und den verbindenden Spangram.';
  route.hidden=!unlocked();
- if(unlocked())route.innerHTML='<strong>Deine Sternenroute (Testdaten)</strong><p>137 → 208 → 314 → 95 → 421 → 63 → 178 → 256</p><small>Dies ist eine vorläufige Route zum Testen.</small>';
+ if(unlocked())route.innerHTML='<strong>Deine Sternenroute</strong><p>'+window.ADVENT_FORMAT_ROUTE(window.ADVENT_STERNENROUTEN[14])+'</p>';
  instruction.textContent=unlocked()?'Verbinde deine Sternenroute und wähle den richtigen Stern.':'Löse zuerst das Tagesrätsel, bevor du ein Sternenfeld auswählst.';
 }
 function close(){window.removeEventListener('resize',drawConnections);modal?.remove();modal=null;active=[];dragging=false;sync()}
