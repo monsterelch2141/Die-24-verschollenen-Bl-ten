@@ -90,6 +90,7 @@
   if (testReset) testReset.hidden = !testMode;
 
   function availableDays() {
+    if(window.ADVENT_ACCOUNT_ROLE==='owner')return 24;
     if(window.ADVENT_ACCOUNT_ROLE==='lena'&&window.ADVENT_PREVIEW)return sequentialLimit(24);
     return sequentialLimit(calendarDays());
   }
