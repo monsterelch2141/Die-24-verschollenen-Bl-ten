@@ -171,3 +171,5 @@
 .storybook-gallery[data-layout="two"] figure img,.storybook-gallery[data-layout="three"] figure img{aspect-ratio:auto;width:100%;height:auto;max-height:none;background:none;object-fit:contain;display:block}
 .storybook-gallery[data-layout][data-frame="plain"] figure{padding:0}
 .storybook-gallery[data-layout][data-frame="polaroid"] figure{padding:5px 5px 8px}
+
+.storybook-gallery[data-layout="two"],.storybook-gallery[data-layout="three"]{grid-auto-rows:auto;align-content:start}.storybook-gallery[data-layout] .gallery-view-options{grid-row:1}.storybook-gallery[data-layout] figure{margin:0}.storybook-gallery[data-layout="two"] figure,.storybook-gallery[data-layout="three"] figure{max-width:none}
