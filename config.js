@@ -36,7 +36,7 @@ window.STERNEN_LOESUNGEN = {
 // Jedem Dezembertag kann ein Foto zugeordnet werden.
 // Foto 1 wird beim Lösen von Tag 1 (F3) gezeigt.
 window.ADVENT_FOTOS = {
-  ...Object.fromEntries(Array.from({length:24}, (_,i) => [i+1, {datei:'foto-01.webp', text:'Ich liebe dich ♡'}]))
+  ...Object.fromEntries(Array.from({length:24}, (_,i) => [i+1, {datei:i===2?'foto-03.webp':'foto-01.webp', text:'Ich liebe dich ♡'}]))
 };
 
 // Individuelle Fotogalerien der Reisekarte (keine Platzhalterbilder).
