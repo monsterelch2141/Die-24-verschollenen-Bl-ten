@@ -37,7 +37,7 @@ function sync(){
  instruction.textContent=unlocked()?'Verbinde deine Sternenroute und wähle den richtigen Stern.':'Löse zuerst das Tagesrätsel, bevor du ein Sternenfeld auswählst.';
 }
 function close(){window.removeEventListener('resize',drawConnections);modal?.remove();modal=null;active=[];dragging=false;sync()}
-function match(cells,target){const expected=paths[target];return cells.length===expected.length&&(cells.every((v,i)=>v===expected[i])||cells.every((v,i)=>v===expected[expected.length-1-i]))}
+function match(cells,target){if(cells.length!==target.length||new Set(cells).size!==cells.length||cells.some((id,i)=>!Number.isInteger(id)||id<0||id>=letters.length||(i>0&&!adjacent(cells[i-1],id))))return false;const word=wordOf(cells);return word===target||word.split('').reverse().join('')===target}
 function wordOf(cells){return cells.map(id=>letters[id]).join('')}
 function adjacent(a,b){const ax=Math.floor(a/HEIGHT),ay=a%HEIGHT,bx=Math.floor(b/HEIGHT),by=b%HEIGHT;return Math.max(Math.abs(ax-bx),Math.abs(ay-by))===1}
 function paint(){
@@ -138,8 +138,8 @@ function openPuzzle(){
  if(state.found.length===8&&level===2&&!unlocked())showPassword();
 }
 function showPassword(){
- const area=modal?.querySelector('#strands-password-area');if(!area||level!==2)return;
- area.innerHTML='<form class="strands-pass-form"><label for="strands-pass">Zahlenschlüssel der Sternenroute</label><input id="strands-pass" inputmode="numeric" autocomplete="off" required placeholder="Zahlenschlüssel"><button type="submit">✧ Schlüssel prüfen ✧</button></form><p class="strands-pass-status" role="status"></p>';
+ const area=modal?.querySelector('#strands-password-area');if(!area||level!==2||state.found.length!==8)return;
+ area.innerHTML='<p>Addiere alle Zahlen auf den Buchstaben des Spangrams. Ihre Summe ergibt den Lösungscode.</p><form class="strands-pass-form"><label for="strands-pass">Zahlenschlüssel der Sternenroute</label><input id="strands-pass" inputmode="numeric" autocomplete="off" required placeholder="Zahlenschlüssel"><button type="submit">✧ Schlüssel prüfen ✧</button></form><p class="strands-pass-status" role="status"></p>';
  area.querySelector('form').onsubmit=e=>{e.preventDefault();if(Number(area.querySelector('input').value.trim())===SUM){state.route=true;save();area.innerHTML='<p>✦ Die Sternenroute ist freigeschaltet. Du darfst nun den Zielstern auswählen.</p>'}else area.querySelector('.strands-pass-status').textContent='Der Schlüssel stimmt noch nicht. Betrachte die Zahlen auf deinem Sternenpfad.'};
 }
 open.onclick=openPuzzle;
