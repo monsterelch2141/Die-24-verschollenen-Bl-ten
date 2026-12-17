@@ -455,7 +455,7 @@
     c.fillText('❦   ✧   ❦',W/2,284);
 
     // Compact masonry: equal-area cards, independently staggered columns.
-    const border=8,bottom=17,gap=14,top=323,margin=36;
+    const border=8,bottom=17,gap=18,top=329,margin=48;
     const entries=urls.map((url,i)=>({img:images[url],i,ratio:images[url].naturalWidth/images[url].naturalHeight}));
     // Search balanced columns of six to eight photos; fit each column tightly.
     let best=null;
@@ -476,21 +476,25 @@
     // All cards have a common target photo area, with a bounded size variation.
     // Fit columns to the full available height using proportional heights.
     const available=H-top-margin;
+    const plans=cols.map((col,k)=>{const offset=[0,12,4,18,8][k],space=available-offset-8-col.items.length*(border+bottom)-(col.items.length-1)*gap,weights=col.items.map(e=>e.i===2?0.48:1/Math.sqrt(e.ratio)),sum=weights.reduce((a,b)=>a+b,0);return {space,weights,sum,heights:weights.map(w=>space*w/sum)}});
+    const smallestOther=Math.min(...cols.flatMap((col,k)=>col.items.map((e,j)=>e.i===2?Infinity:plans[k].heights[j])));
     for(let k=0;k<cols.length;k++){
       const col=cols[k],x=margin+k*(width+gap);
       const offset=[0,12,4,18,8][k];
       const inner=available-offset-8;
       const photoHeight=inner-col.items.length*(border+bottom)-(col.items.length-1)*gap;
-      const weights=col.items.map(e=>1/Math.sqrt(e.ratio));
+      const weights=col.items.map(e=>e.i===2?0.48:1/Math.sqrt(e.ratio));
       const sum=weights.reduce((a,b)=>a+b,0);
+      const special=col.items.findIndex(e=>e.i===2),raw=weights.map(w=>photoHeight*w/sum);if(special>=0&&raw.length>1){const target=Math.min(raw[special],smallestOther*.78),extra=raw[special]-target;raw[special]=target;for(let j=0;j<raw.length;j++)if(j!==special)raw[j]+=extra/(raw.length-1)}
       let y=top+offset;
       for(let j=0;j<col.items.length;j++){
-        const e=col.items[j],ph=photoHeight*weights[j]/sum,ch=ph+border+bottom;
+        const e=col.items[j],ph=raw[j],ch=ph+border+bottom;
         c.save();c.shadowColor='rgba(69,45,28,.25)';c.shadowBlur=10;c.shadowOffsetY=4;
-        c.fillStyle='#fffaf1';c.fillRect(x,y,width,ch);
+        const cardWidth=e.i===2?width*.78:width,cardX=x+(width-cardWidth)/2;
+        c.fillStyle='#fffaf1';c.fillRect(cardX,y,cardWidth,ch);
         c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;
         // Cover fit avoids gaps and tiny images; preserve proportions.
-        drawCover(c,e.img,x+border,y+border,width-2*border,ph);
+        drawCover(c,e.img,cardX+border,y+border,cardWidth-2*border,ph);
         c.restore();y+=ch+gap;
       }
     }
