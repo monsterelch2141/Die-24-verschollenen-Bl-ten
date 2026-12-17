@@ -454,49 +454,50 @@
     c.fillStyle='#a77a43';c.font='30px Georgia,serif';
     c.fillText('❦   ✧   ❦',W/2,284);
 
-    // Compact masonry: equal-area cards, independently staggered columns.
+    // Individuelles, verzahntes Mosaik statt durchgehender Zeilen und Spalten.
+    // Die 24 Rechtecke füllen zusammen exakt den Bereich zwischen den Außenrändern.
+    // Der kleine Hochformat-Rahmen von Tag 3 liegt bewusst im Zentrum.
     const border=8,bottom=17,gap=18,top=329,margin=48;
-    const entries=urls.map((url,i)=>({img:images[url],i,ratio:images[url].naturalWidth/images[url].naturalHeight}));
-    // Search balanced columns of six to eight photos; fit each column tightly.
-    let best=null;
-    for(const n of [4,5]){
-      const cols=Array.from({length:n},()=>({items:[],load:0}));
-      for(const e of [...entries].sort((a,b)=>1/b.ratio-1/a.ratio)){
-        const col=cols.reduce((a,b)=>a.load<b.load?a:b);
-        col.items.push(e);col.load+=1/e.ratio;
-      }
-      for(const col of cols)col.items.sort((a,b)=>a.i-b.i);
-      const width=(W-2*margin-(n-1)*gap)/n;
-      const available=H-top-margin;
-      const heights=cols.map(col=>col.items.reduce((sum,e)=>sum+(width-2*border)/e.ratio+border+bottom,0)+(col.items.length-1)*gap);
-      const score=Math.abs(Math.log(Math.max(...heights)/available))+Math.abs(Math.log(Math.min(...heights)/available));
-      if(!best||score<best.score)best={cols,width,heights,score};
-    }
-    const {cols,width,heights}=best;
-    // All cards have a common target photo area, with a bounded size variation.
-    // Fit columns to the full available height using proportional heights.
-    const available=H-top-margin;
-    const plans=cols.map((col,k)=>{const offset=[0,12,4,18,8][k],space=available-offset-8-col.items.length*(border+bottom)-(col.items.length-1)*gap,weights=col.items.map(e=>e.i===2?0.48:1/Math.sqrt(e.ratio)),sum=weights.reduce((a,b)=>a+b,0);return {space,weights,sum,heights:weights.map(w=>space*w/sum)}});
-    const smallestOther=Math.min(...cols.flatMap((col,k)=>col.items.map((e,j)=>e.i===2?Infinity:plans[k].heights[j])));
-    for(let k=0;k<cols.length;k++){
-      const col=cols[k],x=margin+k*(width+gap);
-      const offset=[0,12,4,18,8][k];
-      const inner=available-offset-8;
-      const photoHeight=inner-col.items.length*(border+bottom)-(col.items.length-1)*gap;
-      const weights=col.items.map(e=>e.i===2?0.48:1/Math.sqrt(e.ratio));
-      const sum=weights.reduce((a,b)=>a+b,0);
-      const special=col.items.findIndex(e=>e.i===2),raw=weights.map(w=>photoHeight*w/sum);if(special>=0&&raw.length>1){const target=Math.min(raw[special],smallestOther*.78),extra=raw[special]-target;raw[special]=target;for(let j=0;j<raw.length;j++)if(j!==special)raw[j]+=extra/(raw.length-1)}
-      let y=top+offset;
-      for(let j=0;j<col.items.length;j++){
-        const e=col.items[j],ph=raw[j],ch=ph+border+bottom;
-        c.save();c.shadowColor='rgba(69,45,28,.25)';c.shadowBlur=10;c.shadowOffsetY=4;
-        const cardWidth=e.i===2?width*.78:width,cardX=x+(width-cardWidth)/2;
-        c.fillStyle='#fffaf1';c.fillRect(cardX,y,cardWidth,ch);
-        c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;
-        // Cover fit avoids gaps and tiny images; preserve proportions.
-        drawCover(c,e.img,cardX+border,y+border,cardWidth-2*border,ph);
-        c.restore();y+=ch+gap;
-      }
+    const mosaicW=W-2*margin,mosaicH=H-top-margin;
+    // [Tag, x, y, Breite, Höhe] auf der fugenlosen Grundfläche 1404 × 1623.
+    const mosaic=[
+      [1, 0, 1062, 278, 255],
+      [2, 0, 317, 217, 336],
+      [3, 590, 653, 162, 288],
+      [4, 1030, 607, 374, 334],
+      [5, 278, 1372, 312, 251],
+      [6, 0, 0, 284, 317],
+      [7, 752, 0, 361, 257],
+      [8, 0, 653, 278, 409],
+      [9, 0, 1317, 278, 306],
+      [10, 906, 1318, 244, 305],
+      [11, 590, 1192, 316, 431],
+      [12, 1128, 257, 276, 350],
+      [13, 752, 607, 278, 334],
+      [14, 278, 999, 312, 373],
+      [15, 752, 257, 376, 350],
+      [16, 1150, 1373, 254, 250],
+      [17, 523, 317, 229, 336],
+      [18, 278, 653, 312, 346],
+      [19, 1113, 0, 291, 257],
+      [20, 217, 317, 306, 336],
+      [21, 284, 0, 468, 317],
+      [22, 1150, 941, 254, 432],
+      [23, 590, 941, 316, 251],
+      [24, 906, 941, 244, 377]
+    ];
+    // An jeder inneren Kante eine halbe Fugenbreite abziehen, außen gar nichts.
+    // So bleiben die Abstände auch an allen versetzten T-Kreuzungen gleich.
+    for(const [day,mx,my,mw,mh] of mosaic){
+      const left=mx===0?0:gap/2,right=mx+mw===mosaicW?0:gap/2;
+      const upper=my===0?0:gap/2,lower=my+mh===mosaicH?0:gap/2;
+      const x=margin+mx+left,y=top+my+upper;
+      const w=mw-left-right,h=mh-upper-lower;
+      c.save();c.shadowColor='rgba(69,45,28,.25)';c.shadowBlur=10;c.shadowOffsetY=4;
+      c.fillStyle='#fffaf1';c.fillRect(x,y,w,h);
+      c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;
+      drawCover(c,images[urls[day-1]],x+border,y+border,w-2*border,h-border-bottom);
+      c.restore();
     }
 
     }
